@@ -35,7 +35,7 @@ export class NavColorUpdater {
 
         const fileStyle = this.navColorStyle === "colored-text" 
             ? `color: var(--git-widget-changes) !important;`
-            : `color: var(--git-widget-changes) !important; border-left: 3px solid var(--git-changed-file-color, --git-widget-changes);`;
+            : `color: var(--git-widget-changes) !important; border-left: 3px solid var(--git-changed-file-color, var(--git-widget-changes));`;
         
         
         changedPaths.forEach(changedPath => {
