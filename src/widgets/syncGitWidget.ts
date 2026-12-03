@@ -20,9 +20,18 @@ export class SyncGitWidget extends GitWidget {
 				autoSyncOnStartup,
 				this.onClick.bind(this)
 			);
-			
-			this.widgetEl.classList.add("auto-sync-active");
 		}
+
+		// Only repeated syncing counts as "active": a startup-only sync is over
+		// right after launch, so the indicator would stay on for nothing.
+		const autoSyncActive = autoSyncFrequency > 0;
+		this.widgetEl.classList.toggle("auto-sync-active", autoSyncActive);
+		this.widgetEl.setAttribute(
+			"aria-label",
+			autoSyncActive
+				? `Sync with origin (auto-sync every ${autoSyncFrequency} min)`
+				: "Sync with origin"
+		);
 	}
 
 	public getName() { return "sync-git-widget"};
