@@ -45,11 +45,10 @@ export abstract class GitWidget implements Widget {
 	protected abstract onMouseOut(): void;
 
 	install(widgetId: string): void {
-		let element = this.parent.querySelector(`#${widgetId}`) as HTMLElement;
+		let element = this.parent.querySelector<HTMLElement>(`:scope > .git-widget.${widgetId}`);
 		if (!element) {
 			element = document.createElement("span");
-			element.classList.add("git-widget");
-			element.id = widgetId;
+			element.classList.add("git-widget", widgetId);
 			this.parent.appendChild(element);
 		}
 		this.widgetEl = element;
