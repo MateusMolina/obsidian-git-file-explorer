@@ -20,9 +20,14 @@ export class SyncGitWidget extends GitWidget {
 				autoSyncOnStartup,
 				this.onClick.bind(this)
 			);
-			
-			this.widgetEl.classList.add("auto-sync-active");
 		}
+
+		this.widgetEl.setAttribute(
+			"aria-label",
+			autoSyncFrequency > 0
+				? `Sync with origin (auto-sync every ${autoSyncFrequency} min)`
+				: "Sync with origin"
+		);
 	}
 
 	public getName() { return "sync-git-widget"};
